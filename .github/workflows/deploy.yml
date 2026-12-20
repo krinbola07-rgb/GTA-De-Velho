@@ -1,0 +1,53 @@
+name: Publicar Roça do Velho no GitHub Pages
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Gerar build para GitHub Pages
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          touch dist/.nojekyll
+          if [ -f "Roca_do_Velho (1).html" ]; then
+            cp "Roca_do_Velho (1).html" dist/Roca_do_Velho_Editado.html
+            cp "Roca_do_Velho (1).html" dist/index.html
+          fi
+
+      - name: Enviar artefato do Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -15,11 +15,11 @@ export interface SpriteDefinition {
 }
 
 export const ASSET_URLS = {
-  origTrees: '/assets/aistudio/sheet1_27b36547.png',
-  origPlants: '/assets/aistudio/sheet2_a19d146f.png',
-  foliage4Regions: '/src/assets/images/foliage_4regions_sheet_1797731149073.jpg',
-  natureRocksWood: '/src/assets/images/nature_rocks_wood_sheet_1797731150167.jpg',
-  rocaCropsPond: '/src/assets/images/roca_crops_pond_sheet_1797731151221.jpg',
+  origTrees: './assets/aistudio/sheet1_27b36547.png',
+  origPlants: './assets/aistudio/sheet2_a19d146f.png',
+  foliage4Regions: './src/assets/images/foliage_4regions_sheet_1797731149073.jpg',
+  natureRocksWood: './src/assets/images/nature_rocks_wood_sheet_1797731150167.jpg',
+  rocaCropsPond: './src/assets/images/roca_crops_pond_sheet_1797731151221.jpg',
 } as const;
 
 export const NEW_SPRITES: SpriteDefinition[] = [

@@ -12,7 +12,7 @@ export default function App() {
 
   useEffect(() => {
     if (!isStudio) {
-      window.location.replace('/Roca_do_Velho_Editado.html');
+      window.location.replace('./Roca_do_Velho_Editado.html');
     }
   }, [isStudio]);
 
@@ -26,7 +26,7 @@ export default function App() {
 
   const handleDownloadGame = () => {
     const link = document.createElement('a');
-    link.href = '/Roca_do_Velho_Editado.html';
+    link.href = './Roca_do_Velho_Editado.html';
     link.download = 'Roca_do_Velho (1).html';
     link.click();
   };
@@ -131,7 +131,7 @@ export default function App() {
             <div className="rounded-xl overflow-hidden border border-[#DCE1D6] bg-[#9FD4F2] shadow-sm">
               <iframe
                 title="Roça do Velho 3D"
-                src="/Roca_do_Velho_Editado.html"
+                src="./Roca_do_Velho_Editado.html"
                 className="w-full h-[72vh] min-h-[520px] block border-0"
               />
             </div>
