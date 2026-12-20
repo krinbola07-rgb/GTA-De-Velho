@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Roça de Velho — Texturas & Natureza",
+  "description": "Estúdio de texturas 2D, folha unificada em 4 regiões e props de natureza no estilo visual do jogo Roça de Velho.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
