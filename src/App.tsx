@@ -1,14 +1,35 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
 import { FoliageRegionsStudio } from './components/FoliageRegionsStudio';
 import { RocaScenePreview } from './components/RocaScenePreview';
 import { SpriteLibrary } from './components/SpriteLibrary';
-import { ASSET_URLS, downloadUrlAsFile } from './utils/spriteProcessor';
 
-type ActiveTab = 'scene' | 'foliage' | 'sprites';
+type ActiveTab = 'game' | 'scene' | 'foliage' | 'sprites';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('scene');
+  const isStudio = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('studio');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('game');
+
+  useEffect(() => {
+    if (!isStudio) {
+      window.location.replace('/Roca_do_Velho_Editado.html');
+    }
+  }, [isStudio]);
+
+  if (!isStudio) {
+    return (
+      <div className="fixed inset-0 bg-[#9FD4F2] text-[#27425A] flex items-center justify-center font-bold text-lg">
+        Carregando a roça…
+      </div>
+    );
+  }
+
+  const handleDownloadGame = () => {
+    const link = document.createElement('a');
+    link.href = '/Roca_do_Velho_Editado.html';
+    link.download = 'Roca_do_Velho (1).html';
+    link.click();
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F6F2] text-[#1B2419]">
@@ -18,14 +39,25 @@ export default function App() {
             href="#top"
             onClick={(e) => {
               e.preventDefault();
-              setActiveTab('scene');
+              setActiveTab('game');
             }}
             className="font-display text-lg font-bold tracking-tight text-[#1B2419] whitespace-nowrap shrink-0"
           >
             Roça de Velho
           </a>
 
-          <nav className="flex items-center gap-6 text-sm font-medium">
+          <nav className="flex items-center gap-6 text-sm font-medium overflow-x-auto">
+            <button
+              type="button"
+              onClick={() => setActiveTab('game')}
+              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === 'game'
+                  ? 'border-[#2F6B3B] text-[#1B2419]'
+                  : 'border-transparent text-[#556351] hover:text-[#1B2419]'
+              }`}
+            >
+              Jogar Roça 3D
+            </button>
             <button
               type="button"
               onClick={() => setActiveTab('scene')}
@@ -35,7 +67,7 @@ export default function App() {
                   : 'border-transparent text-[#556351] hover:text-[#1B2419]'
               }`}
             >
-              Cena da Roça
+              Prévia 2D
             </button>
             <button
               type="button"
@@ -64,28 +96,47 @@ export default function App() {
           <div className="shrink-0 hidden sm:block">
             <button
               type="button"
-              onClick={() =>
-                downloadUrlAsFile(
-                  ASSET_URLS.foliage4Regions,
-                  'roca_folhagem_4_regioes_atlas.png'
-                )
-              }
+              onClick={handleDownloadGame}
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#2F6B3B] rounded-lg hover:bg-[#25572F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Baixar Atlas Folha</span>
+              <span>Baixar HTML Editado</span>
             </button>
           </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
-        <div className="rounded-xl border border-[#DCE1D6] bg-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p className="text-sm text-[#394536] leading-relaxed">
-            <span className="font-semibold text-[#1B2419]">Sobre o arquivo no GitHub:</span>{' '}
-            O projeto <span className="font-mono text-xs bg-[#EFF2EA] px-1.5 py-0.5 rounded">Roça de velho</span> ainda não está conectado neste espaço. Mande o link público do repositório no chat (e diga qual é a engine/formato do arquivo) para eu aplicar essas texturas e popular o mapa direto nele.
-          </p>
-        </div>
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+        {activeTab === 'game' && (
+          <section className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-1">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1B2419] text-balance">
+                  Roca_do_Velho (1).html atualizado
+                </h1>
+                <p className="text-sm text-[#4D5A49]">
+                  320 árvores com 1 única textura de folhas em 4 regiões, minimapa 3D quadrado minimalista (casas em cubos cinza e ruas pretas), celeiro, galinheiro, moinho, horta, açude, milharal, trigal e 1.800+ plantas 3D otimizadas.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleDownloadGame}
+                className="sm:hidden inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#2F6B3B] rounded-lg hover:bg-[#25572F] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Baixar HTML Editado</span>
+              </button>
+            </div>
+
+            <div className="rounded-xl overflow-hidden border border-[#DCE1D6] bg-[#9FD4F2] shadow-sm">
+              <iframe
+                title="Roça do Velho 3D"
+                src="/Roca_do_Velho_Editado.html"
+                className="w-full h-[72vh] min-h-[520px] block border-0"
+              />
+            </div>
+          </section>
+        )}
 
         {activeTab === 'scene' && <RocaScenePreview />}
         {activeTab === 'foliage' && <FoliageRegionsStudio />}
